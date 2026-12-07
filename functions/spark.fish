@@ -16,9 +16,9 @@ function spark --description "Draw a sparkline"
         echo "       -v, --version         Display version"
         echo "       -h, --help            Display help"
         echo "Examples:"
-        echo "       spark 1 5 22 13 53"
+        echo "       spark 1 2 4 8"
         echo "       spark -- -5 3 2 -1 -5"
-        echo "       history --max 50 | string length | spark"
+        echo "       seq 8 | spark"
         return
     end
 

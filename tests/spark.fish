@@ -99,7 +99,7 @@ last=2 min=1 max=2"
 ▄
 ▁█"
 
-@test "--stream keeps only as many numbers as the terminal is wide" \
+@test "--stream draws the most recent numbers that fit in the terminal width" \
     "$(printf "%s\n" 8 1 2 4 | COLUMNS=3 spark --stream)" = "\
 ▄
 █▁
@@ -118,7 +118,7 @@ last=1 min=1 max=8
 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 last=1 min=1 max=1"
 
-@test "--stream cuts off a stats line that's wider than the terminal" \
+@test "--stream truncates a stats line longer than the terminal width" \
     "$(printf "%s\n" 1 | COLUMNS=10 spark --stream --stats)" = "\
 ▄
 last=1 mi…"
