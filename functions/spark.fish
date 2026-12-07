@@ -2,7 +2,7 @@ function spark --description "Draw a sparkline"
     argparse --name=spark m/min= M/max= 's/stream&' S/stats v/version h/help -- $argv || return
 
     if set --query _flag_version
-        echo "spark, version 1.1.0"
+        echo "spark, version 2.0.0-next"
         return
     end
 
