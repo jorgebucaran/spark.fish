@@ -26,6 +26,8 @@ $ spark 1 2 3 4 5 6 7 8
 ▁▂▃▄▅▆▇█
 $ seq 8 | spark
 ▁▂▃▄▅▆▇█
+$ seq 8 | sort --random-sort | spark
+▃▂▆▅█▁▄▇
 ```
 
 Separate the numbers with spaces, tabs or newlines. `spark` reads decimals, negative numbers and exponents like `2e3`, and prints a space for anything that isn't a number:
@@ -99,7 +101,7 @@ When the output isn't a terminal, `spark` prints each sparkline on a new line ra
 
 ## Examples
 
-See when you use your shell. Each bar counts the commands you ran in one hour of the day, from midnight to 11 p.m.:
+Visualize your shell history. Each bar counts the commands you ran in one hour of the day, from midnight to 11 p.m.:
 
 ```console
 $ for hour in (seq -w 0 23)
@@ -125,14 +127,6 @@ $ set csv (curl -s 'https://api.open-meteo.com/v1/forecast?latitude=35.69&longit
 $ string split --fields 2 , $csv[5..] | spark --stats
 ▂▂▂▂▂▂▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▂▃▅▆██▇▆▅▄▄▃▃▃▂
 last=12.6 min=10.7 max=20.6
-```
-
-Watch your network traffic:
-
-```console
-$ netstat -w 1 | sed -nu 's/^ *\([0-9][0-9]*\) .*/\1/p' | spark --stream --stats
-▁▁▁▁▁▁▁▁▁▁▁█▄▄▁▁▁▁▃▂▁
-last=81 min=4 max=2005
 ```
 
 Draw a sine wave:
