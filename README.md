@@ -30,7 +30,7 @@ $ seq 8 | sort --random-sort | spark
 ▃▂▆▅█▁▄▇
 ```
 
-Separate the numbers with spaces, tabs or newlines. `spark` reads decimals, negative numbers and exponents like `2e3`, and prints a space for anything that isn't a number:
+Separate the numbers with spaces, tabs or newlines. `spark` reads decimals, negative numbers and numbers with an exponent like `2e3`, and prints a space for anything that isn't a number:
 
 ```console
 $ spark 1 2 x 8
@@ -66,7 +66,7 @@ $ spark --min=0 --max=100 20 50 80
 ▂▄▇
 ```
 
-`spark` draws numbers less than `--min` as the shortest bar and numbers greater than `--max` as the tallest.
+If a number is less than `--min`, `spark` draws it as the shortest bar. If a number is greater than `--max`, `spark` draws it as the tallest bar.
 
 ### Showing the numbers
 
@@ -81,8 +81,6 @@ $ spark --stats 100 200 400 800
 last=800 min=100 max=800
 ```
 
-`--stats` prints each number exactly as it was written. `min` and `max` always come from the numbers, not from `--min` and `--max`.
-
 ### Streaming numbers
 
 `--stream` redraws the sparkline in place after each line of input. When the input ends, the last sparkline stays on screen. Here are the ping times to Google's public DNS server at 8.8.8.8 as they arrive:
@@ -93,7 +91,7 @@ $ ping 8.8.8.8 | sed -nu 's/ ms//; s/.*time=//p' | spark --stream --stats
 last=24.467 min=5.567 max=66.499
 ```
 
-Read the sparkline from left to right. Each bar is one ping, and the latest ping is on the right. Here, most pings took under 10 ms, but the last 16 took up to 66 ms.
+Read the sparkline from left to right. Each bar is one ping, and the latest ping is on the right.
 
 `spark` draws the most recent numbers that fit in the terminal width. The bars and the stats describe only the numbers on screen. Use [`--min` and `--max`](#setting-the-scale) to keep the scale fixed. A stats line longer than the terminal width is truncated with `…`.
 
