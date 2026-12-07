@@ -1,24 +1,24 @@
-function spark --description "Draw a sparkline"
+function spark --description 'Draw a sparkline'
     argparse --name=spark m/min= M/max= 's/stream&' S/stats v/version h/help -- $argv || return
 
     if set --query _flag_version
-        echo "spark, version 2.0.0"
+        echo 'spark, version 2.0.0'
         return
     end
 
     if set --query _flag_help
-        echo "Usage: spark <number>...     Draw a sparkline of the numbers"
-        echo "Options:"
-        echo "       -m, --min <number>    Set the bottom of the scale"
-        echo "       -M, --max <number>    Set the top of the scale"
-        echo "       -s, --stream          Redraw after each line of input"
-        echo "       -S, --stats           Print the last, smallest and largest numbers"
-        echo "       -v, --version         Display version"
-        echo "       -h, --help            Display help"
-        echo "Examples:"
-        echo "       spark 1 2 4 8"
-        echo "       spark -- -5 3 2 -1 -5"
-        echo "       seq 8 | spark"
+        echo 'Usage: spark <number>...     Draw a sparkline of the numbers'
+        echo 'Options:'
+        echo '       -m, --min <number>    Set the bottom of the scale'
+        echo '       -M, --max <number>    Set the top of the scale'
+        echo '       -s, --stream          Redraw after each line of input'
+        echo '       -S, --stats           Print the last, smallest and largest numbers'
+        echo '       -v, --version         Display version'
+        echo '       -h, --help            Display help'
+        echo 'Examples:'
+        echo '       spark 1 2 4 8'
+        echo '       spark -- -5 3 2 -1 -5'
+        echo '       seq 8 | spark'
         return
     end
 
@@ -27,22 +27,22 @@ function spark --description "Draw a sparkline"
     set --local words_of string match --all --regex -- '\S+'
 
     if set --query _flag_min && ! $is_number $_flag_min
-        echo "spark: --min must be a number: \"$_flag_min\"" >&2
+        echo "spark: --min must be a number: '$_flag_min'" >&2
         return 2
     end
 
     if set --query _flag_max && ! $is_number $_flag_max
-        echo "spark: --max must be a number: \"$_flag_max\"" >&2
+        echo "spark: --max must be a number: '$_flag_max'" >&2
         return 2
     end
 
     if set --query _flag_min _flag_max && test $_flag_min -ge $_flag_max
-        echo "spark: --min must be less than --max" >&2
+        echo 'spark: --min must be less than --max' >&2
         return 2
     end
 
     if set --query _flag_stream argv[1]
-        echo "spark: --stream reads numbers from stdin, not arguments" >&2
+        echo 'spark: --stream reads numbers from stdin, not arguments' >&2
         return 2
     end
 
@@ -62,7 +62,7 @@ function spark --description "Draw a sparkline"
                 set --local output (spark $argv_opts -- $words | string shorten --max $COLUMNS)
 
                 printf %s $rewind
-                printf "%s\n" $output
+                printf '%s\n' $output
 
                 if isatty stdout
                     set rewind \e\[(count $output)A\e\[J
@@ -76,9 +76,9 @@ function spark --description "Draw a sparkline"
     end
 
     set argv ($words_of "$argv")
-    set argv (string replace --regex -- "^(?!$number_regex\z).*" "" $argv)
+    set argv (string replace --regex -- "^(?!$number_regex\z).*" '' $argv)
 
-    set --local numbers (string match --invert -- "" $argv)
+    set --local numbers (string match --invert -- '' $argv)
     set --local min $numbers[1]
     set --local max $numbers[1]
 
@@ -95,7 +95,7 @@ function spark --description "Draw a sparkline"
 
     for value in $argv
         if test -z "$value"
-            printf %s " "
+            printf %s ' '
         else if test $value -lt $_flag_min
             printf %s $bars[1]
         else if test $value -gt $_flag_max
