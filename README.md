@@ -101,56 +101,47 @@ When the output isn't a terminal, `spark` prints each sparkline on a new line ra
 
 Visualize your shell history. Each bar counts the commands you ran in one hour of the day, from midnight to 11 p.m.:
 
-```console
-$ for hour in (seq -w 0 23)
-      history --show-time='%H ' | string match "$hour *" | count
-  end | spark
-▄▂▁▁▁▁▃▄█▇▆██▇▇▇▇▇█▆█▇█▄
+```fish
+for hour in (seq -w 0 23)
+    history --show-time='%H ' | string match "$hour *" | count
+end | spark
 ```
 
 See which days of the week you make the most commits to a project. Each bar counts the commits made on one day of the week, from Monday to Sunday:
 
-```console
-$ for day in (seq 7)
-      git log --date=format:%u --format=%ad | string match $day | count
-  end | spark --stats
-▁▄▅▅▅█▃
-last=119 min=91 max=182
+```fish
+for day in (seq 7)
+    git log --date=format:%u --format=%ad | string match $day | count
+end | spark --stats
 ```
 
 See how warm it will be in Tokyo today and tomorrow, starting at midnight today:
 
-```console
-$ set csv (curl -s 'https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.69&hourly=temperature_2m&forecast_days=2&timezone=auto&format=csv')
-$ string split --fields 2 , $csv[5..] | spark --stats
-▂▂▂▂▂▂▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▂▃▅▆██▇▆▅▄▄▃▃▃▂
-last=12.6 min=10.7 max=20.6
+```fish
+set csv (curl -s 'https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.69&hourly=temperature_2m&forecast_days=2&timezone=auto&format=csv')
+string split --fields 2 , $csv[5..] | spark --stats
 ```
 
 Draw a sine wave:
 
-```console
-$ fish --command '
-      for n in (seq 60)
-          math "round(sin($n / 4) * 10)"
-          sleep 0.05
-      end' | spark --stream --stats
-▅▆▇▇████▇▇▆▅▄▃▂▂▁▁▁▁▁▂▃▃▄▅▆▇▇████▇▇▆▅▄▃▃▂▁▁▁▁▁▂▃▃▄▅▆▇▇████▇▇
-last=7 min=-10 max=10
+```fish
+fish --command '
+    for n in (seq 60)
+        math "round(sin($n / 4) * 10)"
+        sleep 0.05
+    end' | spark --stream --stats
 ```
 
 Draw a [random walk](https://en.wikipedia.org/wiki/Random_walk):
 
-```console
-$ fish --command '
-      set x 0
-      for n in (seq 90)
-          set x (math $x + (random -- -1 1))
-          echo $x
-          sleep 0.05
-      end' | spark --stream --stats
-▇▆▅▆▇▇▇▇▇▇▇▇▆▅▆▆▆▆▇▇██▇███▇▇▆▅▆▅▄▄▄▃▃▃▃▃▂▃▃▂▃▄▃▂▃▂▂▃▂▃▂▂▁▁▂▂▂▃▃▃▄▃▄▄▄▄▄▄▄▄▄▃▃▂▃▂
-last=-9 min=-11 max=-1
+```fish
+fish --command '
+    set x 0
+    for n in (seq 90)
+        set x (math $x + (random -- -1 1))
+        echo $x
+        sleep 0.05
+    end' | spark --stream --stats
 ```
 
 ## Prior art
