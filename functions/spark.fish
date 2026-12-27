@@ -81,10 +81,8 @@ function spark --description 'Draw a sparkline'
         read --null argv
     end
 
-    set argv ($words_of "$argv")
-    set argv (string replace --regex -- "^(?!$number_regex\z).*" '' $argv)
-
-    set --local numbers (string match --invert -- '' $argv)
+    set --local words ($words_of "$argv")
+    set --local numbers (string match --regex -- "^$number_regex\z" $words)
     set --local min $numbers[1]
     set --local max $numbers[1]
 
@@ -106,17 +104,17 @@ function spark --description 'Draw a sparkline'
 
     set --local bars ▁ ▂ ▃ ▄ ▅ ▆ ▇ █
 
-    for value in $argv
-        if test -z "$value"
+    for word in $words
+        if not $is_number $word
             printf %s ' '
-        else if test $value -lt $_flag_min
+        else if test $word -lt $_flag_min
             printf %s $bars[1]
-        else if test $value -gt $_flag_max
+        else if test $word -gt $_flag_max
             printf %s $bars[-1]
         else if test $_flag_min -eq $_flag_max
             printf %s $bars[4]
         else
-            printf %s $bars[(math "ceil(($value - $_flag_min) / ($_flag_max - $_flag_min) * 7 + 0.5 - 1e-9)")]
+            printf %s $bars[(math "ceil(($word - $_flag_min) / ($_flag_max - $_flag_min) * 7 + 0.5 - 1e-9)")]
         end
     end
     echo
