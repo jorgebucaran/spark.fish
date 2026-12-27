@@ -1,5 +1,6 @@
 function spark --description 'Draw a sparkline'
-    argparse --name=spark m/min= M/max= 's/stream&' S/stats v/version h/help -- $argv || return
+    argparse --name=spark m/min= M/max= 's/stream&' S/stats v/version h/help -- $argv
+    or return
 
     if set --query _flag_version
         echo 'spark, version 2.0.0'
@@ -26,17 +27,20 @@ function spark --description 'Draw a sparkline'
     set --local is_number string match --quiet --regex -- "^$number_regex\z"
     set --local words_of string match --all --regex -- '\S+'
 
-    if set --query _flag_min && ! $is_number $_flag_min
+    if set --query _flag_min
+        and not $is_number $_flag_min
         echo "spark: --min must be a number: '$_flag_min'" >&2
         return 2
     end
 
-    if set --query _flag_max && ! $is_number $_flag_max
+    if set --query _flag_max
+        and not $is_number $_flag_max
         echo "spark: --max must be a number: '$_flag_max'" >&2
         return 2
     end
 
-    if set --query _flag_min _flag_max && test $_flag_min -ge $_flag_max
+    if set --query _flag_min _flag_max
+        and test $_flag_min -ge $_flag_max
         echo 'spark: --min must be less than --max' >&2
         return 2
     end
@@ -46,7 +50,7 @@ function spark --description 'Draw a sparkline'
         return 2
     end
 
-    if ! set --query argv[1]
+    if not set --query argv[1]
         if isatty stdin
             spark --help >&2
             return 2
@@ -57,7 +61,9 @@ function spark --description 'Draw a sparkline'
             set --local rewind
 
             while read --local line
-                set --append words ($words_of $line) || continue
+                set --append words ($words_of $line)
+                or continue
+
                 set words $words[(math -$COLUMNS)..-1]
                 set --local output (spark $argv_opts -- $words | string shorten --max $COLUMNS)
 
@@ -83,13 +89,20 @@ function spark --description 'Draw a sparkline'
     set --local max $numbers[1]
 
     for number in $numbers
-        test $number -lt $min && set min $number
-        test $number -gt $max && set max $number
+        test $number -lt $min
+        and set min $number
+
+        test $number -gt $max
+        and set max $number
     end
 
     set --local stats last=$numbers[-1] min=$min max=$max
-    set --query _flag_min || set _flag_min $min
-    set --query _flag_max || set _flag_max $max
+
+    set --query _flag_min
+    or set _flag_min $min
+
+    set --query _flag_max
+    or set _flag_max $max
 
     set --local bars ▁ ▂ ▃ ▄ ▅ ▆ ▇ █
 
